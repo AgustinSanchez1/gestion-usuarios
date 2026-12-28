@@ -37,7 +37,10 @@ class RoleForm
                     ->multiple()
                     ->relationship('permissions', 'name')
                     ->options($permissions)
-                    ->preload(),
+                    ->preload()
+                    ->pivotData(fn ($record, $get): array => [
+                        'team_id' => $get('team_id') ?? $record?->team_id,
+                    ]),
             ]);
     }
 }

@@ -30,7 +30,7 @@ class AuthController extends Controller
 
             $token = $user->createToken('api-token')->plainTextToken;
 
-            $this->fetchAndCacheSiarhuToken();
+            // $this->fetchAndCacheSiarhuToken();
 
             return response()->json([
                 'user'        => $user,
@@ -51,17 +51,6 @@ class AuthController extends Controller
 
         return response()->json(['message' => 'Logged out.']);
     }
-
-    /* public function user(Request $request): JsonResponse
-    {
-        $user = $request->user();
-
-        return response()->json([
-            'user'        => $user,
-            'roles'       => $user->getRoleNames(),
-            'permissions' => $user->getAllPermissions()->pluck('name'),
-        ]);
-    } */
 
     private function fetchAndCacheSiarhuToken(): void
     {
